@@ -45,7 +45,7 @@ concurrency:
 jobs:
   plan:
     name: Plan
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # Waits up to 20 minutes for the commit's CI to finish.
     timeout-minutes: 25
     permissions:
@@ -193,7 +193,7 @@ jobs:
     name: Tag nightly ${{ needs.plan.outputs.version }}
     needs: [plan, publish]
     if: needs.plan.outputs.mode == 'nightly'
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: write
@@ -216,7 +216,7 @@ jobs:
     name: Draft GitHub release
     needs: [plan, publish]
     if: needs.plan.outputs.mode == 'stable'
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: write
@@ -256,7 +256,7 @@ jobs:
   publish-github-release:
     name: Publish GitHub release
     needs: [plan, ios-runner, android-snapshot-helper]
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: write
@@ -286,7 +286,7 @@ jobs:
     name: Redeploy agent-device.dev
     needs: [plan, publish]
     if: needs.plan.outputs.mode == 'stable'
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions: {}
     steps:
@@ -317,7 +317,7 @@ jobs:
     name: Move main past ${{ needs.plan.outputs.version }}
     needs: [plan, publish]
     if: needs.plan.outputs.mode == 'stable'
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write

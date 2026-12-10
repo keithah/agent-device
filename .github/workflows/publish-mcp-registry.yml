@@ -26,7 +26,7 @@ permissions:
 jobs:
   publish-mcp-registry:
     name: Publish MCP Registry
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       MCP_PUBLISHER_VERSION: v1.8.1

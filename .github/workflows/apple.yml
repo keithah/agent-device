@@ -33,7 +33,7 @@ jobs:
       matrix:
         platform: [ios, macos]
     if: ${{ !github.event.pull_request.draft }}
-    runs-on: blacksmith-6vcpu-macos-26
+    runs-on: macos-26
     timeout-minutes: 90
     env:
       BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -269,7 +269,7 @@ jobs:
     name: Smoke Tests
     if: ${{ always() && !github.event.pull_request.draft }}
     needs: smoke-apple-platform
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     steps:
       - name: Require both Apple jobs to succeed
         env:
@@ -287,7 +287,7 @@ jobs:
     if: ${{ !github.event.pull_request.draft }}
     # Same image as the smoke lane's runner build; its Xcode ships the tvOS, visionOS, and watchOS SDKs
     # alongside iOS, so no separate image or toolchain selection is needed.
-    runs-on: blacksmith-6vcpu-macos-26
+    runs-on: macos-26
     timeout-minutes: 60
     env:
       BASE_SHA: ${{ github.event.pull_request.base.sha }}

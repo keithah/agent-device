@@ -58,7 +58,7 @@ env:
 jobs:
   select:
     name: Select harness validation kernels
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       modules: ${{ steps.select.outputs.result }}
@@ -107,7 +107,7 @@ jobs:
     name: Mutants (${{ matrix.name }})
     needs: select
     if: needs.select.outputs.modules != '[]'
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -155,7 +155,7 @@ jobs:
     name: Affected decision-kernel mutants
     needs: [select, mutants]
     if: ${{ !cancelled() && needs.select.result == 'success' }}
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout

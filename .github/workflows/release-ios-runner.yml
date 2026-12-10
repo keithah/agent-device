@@ -27,7 +27,7 @@ jobs:
     name: Publish iOS Simulator Runner
     # Xcode 27 is this image's default. Limrun hosts load XCTest from their own Xcode 27, and the
     # packaging step refuses a runner from an older Xcode, which would embed XCTest.
-    runs-on: blacksmith-6vcpu-macos-27
+    runs-on: macos-latest
     timeout-minutes: 90
     env:
       AGENT_DEVICE_XCUITEST_PLATFORM: ios

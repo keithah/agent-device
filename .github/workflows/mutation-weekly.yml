@@ -28,7 +28,7 @@ concurrency:
 jobs:
   shard:
     name: Mutants (${{ matrix.name }})
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # Bound setup and mutation separately, leaving headroom for evidence and upload.
     timeout-minutes: 30
     strategy:
@@ -98,7 +98,7 @@ jobs:
 
   report:
     name: Mutation score report
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     needs: shard
     if: always()
     timeout-minutes: 15

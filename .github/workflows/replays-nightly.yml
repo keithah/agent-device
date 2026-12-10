@@ -44,7 +44,7 @@ jobs:
   # `crash` failure instead of a dead caller.
   nightly-parser-fuzz:
     name: Parser Fuzz Lane
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout

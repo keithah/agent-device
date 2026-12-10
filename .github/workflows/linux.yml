@@ -27,7 +27,7 @@ jobs:
   smoke-linux:
     name: Smoke Tests
     if: ${{ !github.event.pull_request.draft }}
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       # Force X11 mode (Xvfb) — no Wayland on CI.

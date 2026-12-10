@@ -59,7 +59,7 @@ concurrency:
 jobs:
   fingerprint:
     name: Resolve native fingerprint
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       matrix: ${{ steps.fingerprint.outputs.matrix }}
@@ -118,14 +118,14 @@ jobs:
               {
                 name: "iOS Release",
                 platform: "ios",
-                runsOn: (if $iosBuild then "blacksmith-6vcpu-macos-26" else "blacksmith-4vcpu-ubuntu-2404" end),
+                runsOn: (if $iosBuild then "macos-26" else "ubuntu-24.04" end),
                 artifactName: $iosName,
                 build: $iosBuild
               },
               {
                 name: "Android Release",
                 platform: "android",
-                runsOn: "blacksmith-4vcpu-ubuntu-2404",
+                runsOn: "ubuntu-24.04",
                 artifactName: $androidName,
                 build: $androidBuild
               }

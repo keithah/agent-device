@@ -60,7 +60,7 @@ jobs:
   # the command-reference gate used to start its own runner and install the same graph again.
   check:
     name: Prose, internal links, and heading anchors
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Checkout

@@ -34,7 +34,7 @@ jobs:
   # runtime (#1976 / PR #2006), so it runs after Setup toolchain instead.
   lint-typecheck-package:
     name: Lint, Typecheck & Package
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout
@@ -127,7 +127,7 @@ jobs:
   # asserts.
   repo-guards:
     name: Repo Guards & Compatibility
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       # The layering ratchets (R6/R9/R10) measure the merge-base with origin/main, which a
@@ -285,7 +285,7 @@ jobs:
 
   numeric-ranges:
     name: Numeric Ranges
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout
@@ -307,7 +307,7 @@ jobs:
   # Sixteen vCPU: the suite is CPU-bound, and eight cores left half the wall time queueing.
   coverage:
     name: Coverage
-    runs-on: blacksmith-16vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -391,7 +391,7 @@ jobs:
 
   integration:
     name: Integration Tests
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - name: Checkout
